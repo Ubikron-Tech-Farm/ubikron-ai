@@ -31,16 +31,18 @@ Ubikron is a Chrome extension that records the web pages a user visits into proj
 2. Call list-projects. If it fails, check the endpoint URL with the user, and that they approved the connection in their browser.
 3. Ask the user which project to work in, and switch to it.
 4. If you'll be browsing: visit one page, wait about 30 seconds, then look for it with search-history-urls. If it isn't there, Ubikron isn't recording your browser. Tell the user before going further.
-5. Once these pass, add the investigation skill using the tool that fits where you run (see "Make it stick" below: `npx skills add` for coding agents, the plugin or Project instructions in the chat apps). Ask the user first.
+5. Once these pass, add the investigation skill using the tool that fits where you run (see "Make it stick" below: the plugin marketplace in the Claude apps and Claude Code, `npx skills add` for other coding agents, Project instructions in ChatGPT). Ask the user first.
 
-### No Ubikron tools yet, in Claude in Chrome?
-If you're running in the Claude in Chrome side panel and have no Ubikron tools, the connector isn't set up. Offer to set it up with the user:
+### No Ubikron tools yet, in a Claude app?
+If you're in claude.ai, the desktop app or the Claude in Chrome side panel and have no Ubikron tools, nothing is set up yet. Offer to install the Ubikron plugin from this repo's marketplace. It brings the connector and the investigation skill in one go. If you can drive the user's browser (Claude in Chrome), offer to do the clicks for them; otherwise walk them through:
 
-1. Open Claude's settings at https://claude.ai/settings/connectors and choose to add a custom connector.
-2. Name it Ubikron, and enter the MCP URL: https://deckard.ubikron.com/api/mcp, or the user's private server's URL. Leave the auth settings empty.
+1. Open https://claude.ai/customize/plugins, choose Add, then Add marketplace, and enter `Ubikron-Tech-Farm/ubikron-ai`.
+2. Install the Ubikron plugin from it (and the Mimic plugin for Mimic work).
 3. Let the user choose Connect and approve it in the Ubikron sign-in page that opens. Don't sign in for them.
 
-Or, instead, the user can upload the Ubikron plugin zip (see "Make it stick"), which sets up the connector and the investigation skill in one go.
+On a team plan, an admin can add the same repo once for everyone in Organization settings → Plugins & skills → Marketplaces.
+
+For a private server, skip the plugin: open https://claude.ai/settings/connectors, add a custom connector named Ubikron with the server's MCP URL (ending in /api/mcp), leave the auth settings empty, and let the user connect it.
 
 If the settings look different from this, describe what you see and work through it with the user. Don't guess at settings you're unsure of.
 
@@ -52,8 +54,9 @@ The skill is in [ubikron/skills/ubikron-osint-investigate](ubikron/skills/ubikro
 ## Make it stick
 You'll forget all this when the conversation ends. Once the setup check passes, offer to keep it so you know it next time. Ask the user first; don't change their settings without a yes.
 
-- **Coding agents** (Claude Code, Codex, Cursor, Gemini CLI and many more): install the skill with `npx skills add Ubikron-Tech-Farm/ubikron-ai --skill ubikron-osint-investigate` (for Mimic work, `--skill mimic-add-endpoint --skill mimic-mapping`). It loads by itself when an investigation comes up, and `npx skills update` keeps it current. Then add a pointer to this README to the agent's instructions file: `~/.claude/CLAUDE.md` for Claude Code, `AGENTS.md` for Codex (`~/.codex/AGENTS.md` for every project, or the project's own), `GEMINI.md` for Gemini CLI. Without npx, copy [ubikron/skills/ubikron-osint-investigate](ubikron/skills/ubikron-osint-investigate) into the agent's skills folder instead (`~/.claude/skills/` for Claude Code), and check the repo for changes now and then.
-- **Claude apps**: suggest the user uploads the Ubikron plugin, `ubikron-claude-plugin-live.zip` from this repo's releases. It brings the connector and the investigation skill. For Mimic work, `mimic-claude-plugin-live.zip` brings the Mimic connector and its two skills. Or they can put this README in a Project's instructions.
+- **Claude apps** (claude.ai, desktop, mobile, Claude in Chrome): install the plugin from this repo's marketplace, as in "No Ubikron tools yet, in a Claude app?" above. Offer to do it for the user if you can drive their browser. If adding a marketplace isn't possible, the user can upload `ubikron-claude-plugin-live.zip` (and `mimic-claude-plugin-live.zip` for Mimic) from this repo's releases under Add → Upload plugin, or put this README in a Project's instructions.
+- **Claude Code**: install the plugin from this repo's marketplace. In a session, run `/plugin marketplace add Ubikron-Tech-Farm/ubikron-ai`, then `/plugin install ubikron@ubikron` (for Mimic work, also `/plugin install mimic@ubikron`); from a shell, the same with `claude plugin marketplace add` and `claude plugin install`. It brings the MCP connection and the skills, and `/plugin marketplace update ubikron` keeps them current. The plugin connects to the public servers; for a private server, add its MCP with `claude mcp add --transport http ubikron <url>` instead, and install the skill as below. Then add a pointer to this README to `~/.claude/CLAUDE.md`.
+- **Other coding agents** (Codex, Cursor, Gemini CLI and many more), or Claude Code with a private server: install the skill with `npx skills add Ubikron-Tech-Farm/ubikron-ai --skill ubikron-osint-investigate` (for Mimic work, `--skill mimic-add-endpoint --skill mimic-mapping`). It loads by itself when an investigation comes up, and `npx skills update` keeps it current. Then add a pointer to this README to the agent's instructions file: `AGENTS.md` for Codex (`~/.codex/AGENTS.md` for every project, or the project's own), `GEMINI.md` for Gemini CLI. Without npx, copy [ubikron/skills/ubikron-osint-investigate](ubikron/skills/ubikron-osint-investigate) into the agent's skills folder instead (`~/.claude/skills/` for Claude Code), and check the repo for changes now and then.
 - **ChatGPT**: suggest the user puts this README in a Project's instructions.
 - **Anything else**: keep it wherever you keep instructions that last between sessions: a memory, a rules or instructions file, a project prompt. If you can't keep anything, tell the user to paste this README again next time.
 

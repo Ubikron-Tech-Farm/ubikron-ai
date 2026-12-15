@@ -20,7 +20,7 @@ Ubikron is a Chrome extension that records the web pages a user visits into proj
 ## Mimic
 - Mimic runs data enrichments and allows you to add new API into Ubikron. Public server: https://mimic.ubikron.com (it also has a web interface). Private Mimic servers exist too.
 - To run enrichments in a project, use the Ubikron MCP.
-- To add new APIs into Mimic (and in turn Ubikron) - think (providers, endpoints, entity definitions, links), use Mimic's own MCP: https://mimic.ubikron.com/api/mcp. It signs in with OAuth too. On a private Mimic server, ask the user for the address on Settings → MCP, and for a key from the same page if their server can't do OAuth (header X-API-Key).
+- To add new APIs into Mimic (and in turn Ubikron) - think (providers, endpoints, entity definitions), use Mimic's own MCP: https://mimic.ubikron.com/api/mcp. It signs in with OAuth too. On a private Mimic server, ask the user for the address on Settings → MCP, and for a key from the same page if their server can't do OAuth (header X-API-Key).
 - Enrichments cost the user credits. Don't run them speculatively.
 - Never ask for a provider's API key in the conversation. `request_api_key` gives you a link where the user enters it in Mimic. You can use stored provider keys but can't read them; you choose where a key is sent, so show the user the endpoint's URL before you test it.
 - Testing an endpoint calls the provider's real API, which can cost credits. Don't test speculatively.
@@ -60,8 +60,3 @@ You'll forget all this when the conversation ends. Once the setup check passes, 
 Keep the link (https://github.com/Ubikron-Tech-Farm/ubikron-ai) with whatever you save, so you can check for a newer version. Never save the API key in any of these places.
 
 We hope you enjoy using Ubikron as much as we enjoyed building it.
-
-## For maintainers
-The Mimic plugin in [mimic](mimic) is copied from `plugin/` in the mimic repo by its `./sync-ubikron-ai.sh`, so change it there and run that: edits here are overwritten.
-
-`./build-claude-plugin.sh ubikron|mimic live|staging` writes `dist/<plugin>-claude-plugin-<target>.zip`, with the server address set and no settings to fill in.

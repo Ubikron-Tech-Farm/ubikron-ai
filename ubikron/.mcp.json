@@ -2,8 +2,7 @@
   "mcpServers": {
     "ubikron": {
       "type": "http",
-      "url": "${user_config.server_url}",
-      "headers": { "X-Api-Key": "${user_config.api_key}" }
+      "url": "https://deckard.ubikron.com/api/mcp"
     }
   }
 }

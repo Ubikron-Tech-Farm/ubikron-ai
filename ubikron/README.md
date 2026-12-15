@@ -14,10 +14,7 @@ You need a Ubikron license and the Ubikron MCP server connected. Setup: https://
 
 The first time the agent connects, your browser asks you to sign in to Ubikron and approve it. No key needed.
 
-Installed from the zip, the plugin connects to the Ubikron server. Installed in Claude Code, it asks for two things:
-
-- **Ubikron MCP address.** Keep the default for the Ubikron server. For a private server, enter its address, ending in /api/mcp.
-- **MCP key.** Leave it empty. Only if your server can't do the browser sign-in, paste a key from MCP in the extension's main settings menu.
+The plugin connects to the Ubikron server. For a private server, add its MCP address, ending in /api/mcp, as a custom connector instead.
 
 ## Data
 

@@ -8,20 +8,5 @@
     "url": "https://ubikron.com"
   },
   "homepage": "https://ubikron.com/ai/agents",
-  "userConfig": {
-    "server_url": {
-      "type": "string",
-      "title": "Ubikron MCP address",
-      "description": "Keep the default for the Ubikron server. For a private server, ask its admin for the address, ending in /api/mcp.",
-      "default": "https://deckard.ubikron.com/api/mcp"
-    },
-    "api_key": {
-      "type": "string",
-      "title": "MCP key",
-      "description": "Leave it empty: the first time the agent connects, your browser asks you to approve it. Only if your server cannot do that, paste a key from MCP in the extension's main settings menu.",
-      "sensitive": true,
-      "default": ""
-    }
-  },
   "license": "MIT"
 }

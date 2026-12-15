@@ -2,8 +2,7 @@
   "mcpServers": {
     "mimic": {
       "type": "http",
-      "url": "${user_config.server_url}",
-      "headers": { "X-API-Key": "${user_config.mcp_key}" }
+      "url": "https://mimic.ubikron.com/api/mcp"
     }
   }
 }

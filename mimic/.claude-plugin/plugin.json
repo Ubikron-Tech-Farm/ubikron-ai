@@ -1,27 +1,12 @@
 {
   "name": "mimic",
   "displayName": "Mimic",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Add data providers to Mimic: read an API's docs, build the fewest endpoints that cover it, test them, and map their responses into entities and a graph.",
   "author": {
     "name": "Vortimo (Pty) Ltd",
     "url": "https://ubikron.com"
   },
   "homepage": "https://mimic.ubikron.com",
-  "userConfig": {
-    "server_url": {
-      "type": "string",
-      "title": "Mimic MCP address",
-      "description": "The address on Settings → MCP in Mimic. Keep the default for hosted Mimic.",
-      "default": "https://mimic.ubikron.com/api/mcp"
-    },
-    "mcp_key": {
-      "type": "string",
-      "title": "MCP key",
-      "description": "Only for a private Mimic server: a key from Settings → MCP. Leave it empty for hosted Mimic, which signs you in through the browser.",
-      "sensitive": true,
-      "default": ""
-    }
-  },
   "license": "MIT"
 }

@@ -15,10 +15,7 @@ Two skills do the work:
 
 Hosted Mimic signs you in through the browser (OAuth): the first time the agent connects, your browser asks you to approve it. No key needed.
 
-Installed from the zip, the plugin connects to hosted Mimic. Installed in Claude Code, it asks for two things:
-
-- **Mimic MCP address.** Keep the default for hosted Mimic. For a private server, copy the address from Settings → MCP.
-- **MCP key.** Leave it empty for hosted Mimic. For a private server, create a key on Settings → MCP and paste it here.
+The plugin connects to hosted Mimic. For a private server, add the address from Settings → MCP as a custom connector instead.
 
 ## Your provider keys
 

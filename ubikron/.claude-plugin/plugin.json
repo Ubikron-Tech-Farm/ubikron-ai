@@ -1,7 +1,7 @@
 {
   "name": "ubikron",
   "displayName": "Ubikron",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Run OSINT investigations in Ubikron: research people, companies, domains, emails, phone numbers and aliases, run Mimic enrichments, build the graph and write the report, with every page recorded.",
   "author": {
     "name": "Vortimo (Pty) Ltd",

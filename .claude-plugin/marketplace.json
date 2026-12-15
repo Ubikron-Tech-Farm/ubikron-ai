@@ -1,6 +1,6 @@
 {
   "name": "ubikron",
-  "description": "Ubikron's plugins for Claude: run OSINT investigations in Ubikron.",
+  "description": "Ubikron's plugins for Claude: run OSINT investigations in Ubikron, and add data providers to Mimic.",
   "owner": {
     "name": "Vortimo (Pty) Ltd",
     "url": "https://ubikron.com"
@@ -10,6 +10,11 @@
       "name": "ubikron",
       "source": "./ubikron",
       "description": "Run OSINT investigations in Ubikron: research people, companies, domains, emails, phone numbers and aliases, run Mimic enrichments, build the graph and write the report, with every page recorded."
+    },
+    {
+      "name": "mimic",
+      "source": "./mimic",
+      "description": "Add data providers to Mimic: read an API's docs, build the fewest endpoints that cover it, test them, and map their responses into entities and a graph."
     }
   ]
 }
